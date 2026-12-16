@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="620" viewBox="0 0 1000 620" role="img" aria-labelledby="title description">
+  <title id="title">Conhecimento é seu primeiro investimento</title>
+  <desc id="description">Arte promocional original do guia de educação financeira Impulso, com livro aberto, moedas e uma linha de aprendizado ascendente.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#122038"/>
+      <stop offset="1" stop-color="#263b4a"/>
+    </linearGradient>
+    <linearGradient id="page" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fffef7"/>
+      <stop offset="1" stop-color="#e7eddf"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%">
+      <feDropShadow dx="0" dy="20" stdDeviation="18" flood-color="#080f1c" flood-opacity=".35"/>
+    </filter>
+  </defs>
+  <rect width="1000" height="620" rx="18" fill="url(#background)"/>
+  <circle cx="835" cy="122" r="205" fill="#b6f36b" opacity=".06"/>
+  <circle cx="835" cy="122" r="158" fill="none" stroke="#b6f36b" stroke-opacity=".23"/>
+  <circle cx="835" cy="122" r="119" fill="none" stroke="#b6f36b" stroke-opacity=".18"/>
+  <g fill="#b6f36b">
+    <circle cx="104" cy="94" r="3"/><circle cx="156" cy="145" r="2"/><circle cx="875" cy="325" r="3"/>
+    <circle cx="909" cy="282" r="2"/><circle cx="129" cy="453" r="2"/><circle cx="737" cy="92" r="2"/>
+  </g>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <rect x="69" y="67" width="91" height="37" rx="11" fill="#b6f36b"/>
+    <text x="114" y="92" fill="#101b2d" font-size="18" font-weight="700" text-anchor="middle">impulso.</text>
+    <text x="70" y="172" fill="#b6f36b" font-size="15" font-weight="700" letter-spacing="3">EDUCAÇÃO FINANCEIRA</text>
+    <text x="68" y="245" fill="#ffffff" font-size="54" font-weight="700" letter-spacing="-2">Conhecimento</text>
+    <text x="68" y="309" fill="#ffffff" font-size="54" font-weight="700" letter-spacing="-2">é seu primeiro</text>
+    <text x="68" y="373" fill="#b6f36b" font-size="58" font-weight="700" letter-spacing="-2">investimento.</text>
+    <text x="71" y="424" fill="#c6d0dc" font-size="20">Aprenda sobre ações, riscos e seus próximos passos.</text>
+    <rect x="70" y="470" width="260" height="57" rx="6" fill="#b6f36b"/>
+    <text x="200" y="506" fill="#101b2d" font-size="17" font-weight="700" text-anchor="middle">E-BOOK DIGITAL · R$ 20,00</text>
+    <text x="70" y="573" fill="#9eacbd" font-size="13" letter-spacing="1">CONTEÚDO EDUCATIVO · SEM PROMESSA DE RETORNO</text>
+  </g>
+  <g filter="url(#shadow)" transform="translate(621 275) rotate(-8)">
+    <path d="M22 30 Q137 -2 245 37 L245 246 Q132 204 22 241Z" fill="url(#page)" stroke="#d7ddcf" stroke-width="3"/>
+    <path d="M245 37 Q359 -1 470 29 L470 241 Q358 204 245 246Z" fill="#f7f8f2" stroke="#d7ddcf" stroke-width="3"/>
+    <path d="M245 38 L245 246" stroke="#b7c0ae" stroke-width="4"/>
+    <path d="M56 77 Q143 52 211 76 M55 104 Q142 81 210 103 M54 132 Q142 111 210 132 M54 160 Q142 139 210 160" fill="none" stroke="#a9b5a4" stroke-width="5" stroke-linecap="round"/>
+    <path d="M281 174 C322 158 340 177 366 134 S415 141 446 84" fill="none" stroke="#67954a" stroke-width="7" stroke-linecap="round"/>
+    <path d="M431 83 L448 79 L446 97" fill="none" stroke="#67954a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M282 191 Q325 177 365 154 T445 102 L445 207 Q360 181 282 214Z" fill="#b6f36b" opacity=".18"/>
+    <text x="287" y="66" fill="#1c2a3a" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700">APRENDA NO SEU RITMO</text>
+  </g>
+  <g filter="url(#shadow)">
+    <ellipse cx="784" cy="541" rx="35" ry="12" fill="#d9a83b"/>
+    <rect x="749" y="518" width="70" height="23" fill="#e9b847"/>
+    <ellipse cx="784" cy="518" rx="35" ry="12" fill="#f2cb68"/>
+    <ellipse cx="855" cy="555" rx="27" ry="10" fill="#d9a83b"/>
+    <rect x="828" y="535" width="54" height="20" fill="#e9b847"/>
+    <ellipse cx="855" cy="535" rx="27" ry="10" fill="#f2cb68"/>
+    <text x="784" y="524" fill="#87601c" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="middle">S</text>
+  </g>
+</svg>

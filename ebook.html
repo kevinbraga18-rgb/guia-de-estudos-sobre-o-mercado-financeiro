@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="E-book educativo de 30 páginas sobre mercado financeiro, ações e primeiros passos para investir. Valor: R$ 20,00.">
+    <meta name="theme-color" content="#101b2d">
+    <title>Mercado financeiro, sem mistério — E-book de 30 páginas | Impulso</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .ebook-header { padding: 18px max(24px, calc((100% - 900px) / 2)); display: flex; align-items: center; justify-content: space-between; color: white; background: var(--navy); }
+        .ebook-header .brand { font-size: 19px; }
+        .ebook-header .brand-mark { width: 26px; height: 26px; font-size: 19px; }
+        .ebook-header a.back-link { color: #d4dce5; font-size: 14px; }
+        .ebook-cover { padding: 62px 30px 52px; color: white; text-align: center; background: var(--navy); }
+        .ebook-cover .section-kicker { color: var(--lime); }
+        .ebook-cover h1 { margin: 20px 0 12px; font: 800 clamp(38px, 8vw, 66px)/1.08 var(--font-display); letter-spacing: -3px; }
+        .ebook-cover h1 span { color: var(--lime); }
+        .ebook-cover p { margin: 0 auto; max-width: 550px; color: #b6c0cd; font-size: 16px; line-height: 1.8; }
+        .ebook-meta { margin-top: 24px; color: #96a4b4; font-size: 11px; letter-spacing: 1.3px; }
+        .ebook-payment { max-width: 850px; padding: 27px 30px; margin: 30px auto; border: 1px solid #dfe4dc; border-radius: 8px; background: #fffefa; box-shadow: 0 8px 26px #17233812; }
+        .payment-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; margin-bottom: 20px; }
+        .payment-heading .section-kicker { color: #789a53; }
+        .payment-heading h2 { margin: 8px 0 0; color: var(--ink); font: 800 34px var(--font-display); letter-spacing: -1px; }
+        .payment-heading p { max-width: 360px; margin: 0; color: #677383; font-size: 14px; line-height: 1.7; }
+        .pix-grid { display: grid; grid-template-columns: 220px 1fr; align-items: center; gap: 25px; padding: 19px; border-radius: 6px; background: #f0f3ed; }
+        .pix-qr-wrap { display: grid; justify-items: center; gap: 10px; text-align: center; }
+        #pix-qr { min-width: 190px; min-height: 190px; display: grid; place-items: center; padding: 8px; border: 1px solid #e1e5df; border-radius: 4px; background: white; }
+        #pix-qr svg { display: block; width: 190px; height: 190px; }
+        .pix-qr-wrap span { color: #657181; font-size: 11px; }
+        .pix-copy label { display: block; margin-bottom: 8px; color: #536071; font-size: 11px; font-weight: 700; letter-spacing: .8px; }
+        #pix-payload { width: 100%; min-height: 82px; padding: 10px; border: 1px solid #d7ddd4; border-radius: 4px; color: #344154; background: white; font: 11px/1.5 monospace; resize: vertical; }
+        .pix-copy-button { min-height: 42px; padding: 0 16px; margin-top: 10px; border: 0; border-radius: 4px; color: var(--navy); background: var(--lime); font-size: 13px; font-weight: 700; cursor: pointer; }
+        .pix-copy-button:hover { background: #c5ff83; }
+        .pix-download-button { min-height: 42px; padding: 0 16px; margin: 10px 0 0 7px; border: 1px solid #cbd4c8; border-radius: 4px; color: var(--navy); background: white; font-size: 13px; font-weight: 700; cursor: pointer; }
+        .pix-download-button:hover { border-color: #789a53; }
+        #pix-status { min-height: 18px; margin: 8px 0 0; color: #426d2d; font-size: 12px; }
+        .payment-note { margin: 16px 0 0; color: #647181; font-size: 12px; line-height: 1.75; }
+        .ebook-content { max-width: 900px; padding: 36px 24px 70px; margin: auto; }
+        .book-page { min-height: 760px; position: relative; display: flex; flex-direction: column; padding: 42px 48px 45px; margin-bottom: 26px; border: 1px solid #e1e4df; background: #fffefa; box-shadow: 0 8px 26px #17233812; }
+        .book-page-body { flex: 1; }
+        .book-page-label { color: #789a53; font-size: 11px; font-weight: 700; letter-spacing: 1.5px; }
+        .book-page h2 { margin: 16px 0 18px; color: var(--ink); font: 700 30px/1.2 var(--font-display); letter-spacing: -.8px; }
+        .book-page h3 { margin: 21px 0 8px; color: #24354b; font: 700 19px/1.35 var(--font-display); }
+        .book-page a { color: #426d2d; text-decoration: underline; text-underline-offset: 3px; }
+        .book-page p, .book-page li { color: #4e5b6b; font-size: 16px; line-height: 1.8; }
+        .book-page p { margin: 0 0 15px; }
+        .book-page ul, .book-page ol { padding-left: 24px; margin: 10px 0 18px; }
+        .book-page li { padding-left: 4px; margin: 8px 0; }
+        .book-callout { padding: 18px 20px; margin: 22px 0; border-left: 4px solid #91c75e; color: #435163; background: #ebf2e3; font-size: 15px; line-height: 1.8; }
+        .book-page-footer { display: flex; justify-content: space-between; padding-top: 13px; margin-top: 22px; border-top: 1px solid #e5e8e2; color: #89929d; font-size: 10px; letter-spacing: 1px; }
+        .book-cover-page { justify-content: center; overflow: hidden; padding: 64px; color: white; background: var(--navy); }
+        .book-cover-page::after { position: absolute; right: -120px; bottom: -120px; width: 360px; height: 360px; border: 1px solid #b6f36b; border-radius: 50%; content: ""; box-shadow: 0 0 0 35px #b6f36b0d, 0 0 0 75px #b6f36b0a, 0 0 0 115px #b6f36b08; }
+        .book-cover-page .book-page-body { position: relative; z-index: 1; }
+        .book-cover-page .book-page-label { color: var(--lime); }
+        .book-cover-page h2 { margin-top: 50px; color: white; font-size: 48px; }
+        .book-cover-page h2 span { color: var(--lime); }
+        .book-cover-page p { max-width: 490px; color: #c1cad5; font-size: 18px; }
+        .book-cover-page .book-page-footer { position: relative; z-index: 1; border-color: #ffffff33; color: #aab5c2; }
+        .contents-list { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 30px; padding: 0 !important; list-style: none; }
+        .contents-list li { display: flex; gap: 10px; color: #4e5b6b; font-size: 14px; }
+        .contents-list b { min-width: 24px; color: #70934c; }
+        .example-table { width: 100%; margin: 15px 0 18px; border-collapse: collapse; }
+        .example-table th, .example-table td { padding: 10px; border-bottom: 1px solid #e1e5df; color: #4e5b6b; font-size: 13px; text-align: left; vertical-align: top; }
+        .example-table th { color: #24354b; background: #f0f3ed; }
+        .book-actions { padding: 12px 0 40px; text-align: center; }
+        .book-actions p { margin: 14px 0 0; color: #778291; font-size: 13px; }
+        .ebook-footer { padding: 25px 20px; color: #aeb9c7; background: var(--navy); font-size: 12px; text-align: center; }
+        @media (max-width: 650px) {
+            .ebook-header { padding: 16px 20px; }
+            .ebook-content { padding: 20px 12px 45px; }
+            .ebook-payment { padding: 22px 18px; margin: 20px 12px; }
+            .payment-heading { align-items: flex-start; flex-direction: column; }
+            .pix-grid { grid-template-columns: 1fr; }
+            .book-page { min-height: auto; padding: 30px 23px; margin-bottom: 16px; }
+            .book-page h2 { font-size: 25px; }
+            .book-page p, .book-page li { font-size: 15px; }
+            .contents-list { grid-template-columns: 1fr; }
+            .book-cover-page { min-height: 620px; padding: 38px 28px; }
+        }
+        @page { size: A4; margin: 0; }
+        @media print {
+            html, body { width: 210mm; margin: 0; background: white; }
+            .ebook-header, .ebook-cover, .ebook-payment, .book-actions, .ebook-footer { display: none !important; }
+            .ebook-content { width: 210mm; max-width: none; padding: 0; margin: 0; }
+            .book-page { width: 210mm; height: 297mm; min-height: 0; padding: 19mm 20mm 17mm; margin: 0; border: 0; box-shadow: none; break-after: page; page-break-after: always; overflow: hidden; }
+            .book-page:last-of-type { break-after: auto; page-break-after: auto; }
+            .book-page h2 { font-size: 25pt; }
+            .book-page h3 { font-size: 16pt; }
+            .book-page p, .book-page li { font-size: 11.5pt; line-height: 1.55; }
+            .book-cover-page::after { bottom: 0; }
+            .book-page-label { font-size: 9pt; }
+            .book-callout { font-size: 10.5pt; }
+            .book-cover-page { padding: 36mm 28mm; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+            .book-cover-page h2 { font-size: 39pt; }
+            .book-cover-page p { font-size: 14pt; }
+            .book-page-footer { font-size: 8pt; }
+            .example-table th, .example-table td { font-size: 9.5pt; }
+        }
+    </style>
+</head>
+<body>
+    <header class="ebook-header">
+        <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">i</span><span>impulso<span class="brand-dot">.</span></span></a>
+        <a class="back-link" href="index.html">← Voltar ao site</a>
+    </header>
+    <main>
+        <section class="ebook-cover">
+            <div class="section-kicker">E-BOOK DIGITAL · 30 PÁGINAS · R$ 20,00</div>
+            <h1>Mercado financeiro,<br><span>sem mistério.</span></h1>
+            <p>Conceitos, ações, estratégias, riscos e um roteiro prático para você aprender a investir com mais informação.</p>
+            <div class="ebook-meta">IMPULSO · EDUCAÇÃO FINANCEIRA · EDIÇÃO EDUCATIVA</div>
+        </section>
+        <section class="ebook-payment" id="pagamento" aria-labelledby="payment-title">
+            <div class="payment-heading">
+                <div><div class="section-kicker">PAGAMENTO PIX</div><h2 id="payment-title">R$ 20,00</h2></div>
+                <p>Escaneie o QR Code no aplicativo do seu banco ou copie o código Pix para pagar.</p>
+            </div>
+            <div class="pix-grid">
+                <div class="pix-qr-wrap">
+                    <div id="pix-qr" role="img" aria-label="QR Code Pix para pagamento de vinte reais">Gerando QR Code Pix...</div>
+                    <span>Pix com valor preenchido de R$ 20,00</span>
+                </div>
+                <div class="pix-copy">
+                    <label for="pix-payload">PIX COPIA E COLA</label>
+                    <textarea id="pix-payload" rows="4" readonly aria-label="Código Pix copia e cola">Gerando código Pix...</textarea>
+                    <button class="pix-copy-button" id="copy-pix" type="button">Copiar código Pix</button>
+                    <button class="pix-download-button" id="download-pix-qr" type="button">Baixar QR Code SVG</button>
+                    <p id="pix-status" role="status" aria-live="polite"></p>
+                </div>
+            </div>
+            <p class="payment-note">O pagamento é manual: confira os dados e a confirmação no aplicativo do seu banco. Este site não recebe confirmação automática. O e-book permanece aberto para leitura; o QR Code não bloqueia o acesso.</p>
+        </section>
+        <article class="ebook-content">
+            <section class="book-page book-cover-page">
+                <div class="book-page-body">
+                    <div class="book-page-label">IMPULSO · GUIA EDUCATIVO</div>
+                    <h2>Mercado financeiro,<br><span>sem mistério.</span></h2>
+                    <p>Um livro para entender o dinheiro, conhecer o mercado de ações e dar os primeiros passos com consciência.</p>
+                    <p>Conceitos claros. Exemplos didáticos. Sem promessas de retorno fácil.</p>
+                </div>
+                <div class="book-page-footer"><span>GUIA PARA INICIANTES</span><span>01</span></div>
+            </section>
+
+            <section class="book-page">
+                <div class="book-page-body">
+                    <div class="book-page-label">ANTES DE COMEÇAR</div>
+                    <h2>Como usar este livro</h2>
+                    <p>Este guia foi escrito para quem quer compreender os fundamentos do mercado financeiro e ainda está formando sua base. Leia em ordem ou use o sumário para consultar um assunto específico.</p>
+                    <p>Os exemplos são hipotéticos ou citam empresas e instituições apenas para fins de estudo. Não indicam compra, venda ou preferência por qualquer ativo ou prestador de serviço.</p>
+                    <div class="book-callout"><strong>Importante:</strong> investir envolve riscos, inclusive a possibilidade de perder parte ou todo o valor aplicado. Rentabilidade passada não garante resultados futuros.</div>
+                    <p>Este material não substitui orientação profissional, não é consultoria financeira e não considera sua situação pessoal. Confirme dados e regras em fontes oficiais atualizadas antes de decidir.</p>
+                </div>
+                <div class="book-page-footer"><span>LEIA COM ATENÇÃO</span><span>02</span></div>
+            </section>
+
+            <section class="book-page">
+                <div class="book-page-body">
+                    <div class="book-page-label">ROTEIRO DE LEITURA</div>
+                    <h2>O que você vai encontrar</h2>
+                    <ul class="contents-list">
+                        <li><b>04</b> Como funciona o mercado</li><li><b>05</b> Regras e instituições</li>
+                        <li><b>06</b> Organização financeira</li><li><b>07</b> Perfil e objetivos</li>
+                        <li><b>08</b> O que é uma ação</li><li><b>09</b> Preço, retorno e risco</li>
+                        <li><b>10</b> Como estudar empresas</li><li><b>11</b> Análise técnica</li>
+                        <li><b>12</b> Estratégia de longo prazo</li><li><b>13</b> Dividendos</li>
+                        <li><b>14</b> ETFs e índices</li><li><b>15</b> Aportes periódicos</li>
+                        <li><b>16</b> Diversificação</li><li><b>17</b> Operações de curto prazo</li>
+                        <li><b>18</b> Ordens e custos</li><li><b>19</b> Corretoras e plataformas</li>
+                        <li><b>20–21</b> Passo a passo para investir</li><li><b>22–23</b> Exemplos educativos</li>
+                        <li><b>24–26</b> Riscos, impostos e segurança</li><li><b>27–30</b> Revisão e fontes</li>
+                    </ul>
+                </div>
+                <div class="book-page-footer"><span>SUMÁRIO</span><span>03</span></div>
+            </section>
+
+            <section class="book-page">
+                <div class="book-page-body">
+                    <div class="book-page-label">CAPÍTULO 01 · FUNDAMENTOS</div>
+                    <h2>O que é o mercado financeiro?</h2>
+                    <p>É o conjunto de instituições, regras e ambientes que conecta quem tem recursos a quem precisa deles. Nele ocorrem pagamentos, empréstimos, captação de recursos e negociações de investimentos.</p>
+                    <p>Empresas podem buscar recursos para financiar projetos; governos podem emitir títulos para financiar suas atividades; pessoas podem poupar, investir ou tomar crédito. Bancos, corretoras, bolsas e órgãos reguladores cumprem papéis diferentes nesse sistema.</p>
+                    <h3>Mercado não é sinônimo de bolsa</h3>
+                    <p>A bolsa de valores é apenas uma parte do mercado. No Brasil, a B3 opera ambientes de negociação e registro de diversos produtos. Há também operações bancárias e títulos negociados fora da bolsa.</p>
+                    <div class="book-callout">Investir é aplicar recursos em um instrumento financeiro esperando atingir um objetivo, sabendo que o resultado pode variar.</div>
+                </div>
+                <div class="book-page-footer"><span>ENTENDA O SISTEMA</span><span>04</span></div>
+            </section>
+
+            <section class="book-page">
+                <div class="book-page-body">
+                    <div class="book-page-label">CAPÍTULO 01 · QUEM FAZ O QUÊ</div>
+                    <h2>Instituições e regras</h2>
+                    <p>O Banco Central do Brasil atua na estabilidade do sistema financeiro, conduz a política monetária e supervisiona instituições financeiras dentro de suas competências. A CVM regula e fiscaliza o mercado de valores mobiliários, incluindo ofertas e participantes sob sua supervisão.</p>
+                    <p>A B3 é a bolsa e infraestrutura de mercado brasileira. Corretoras e distribuidoras autorizadas permitem que clientes acessem investimentos, conforme os serviços oferecidos. Cada organização tem funções e limites regulatórios próprios.</p>
+                    <p>Antes de abrir uma conta ou transferir dinheiro, confirme a identidade da instituição e a autorização aplicável nos cadastros oficiais do Banco Central ou da CVM. A marca de um aplicativo, sozinha, não prova que uma oferta seja legítima.</p>
+                    <div class="book-callout">Regulação reduz certos riscos e estabelece regras, mas não garante que um investimento dará lucro ou que seu preço não cairá.</div>
+                </div>
+                <div class="book-page-footer"><span>REGRAS E PARTICIPANTES</span><span>05</span></div>
+            </section>
+
+            <section class="book-page">
+                <div class="book-page-body">
+                    <div class="book-page-label">CAPÍTULO 02 · PREPARE-SE</div>
+                    <h2>Organize sua vida financeira</h2>
+                    <p>Antes de investir, entenda quanto entra, quanto sai e quais compromissos você já tem. Um orçamento simples ajuda a separar gastos essenciais, dívidas, objetivos e uma quantia que pode ficar investida pelo prazo planejado.</p>
+                    <p>Compare o custo das dívidas com cuidado: juros altos podem crescer rapidamente e dificultar o orçamento. Pagar ou renegociar uma dívida pode ser uma prioridade a avaliar antes de assumir risco de mercado.</p>
+                    <p>Uma reserva para imprevistos costuma priorizar acesso ao dinheiro e estabilidade, não maximização de retorno. O tamanho e a forma de mantê-la dependem da realidade de cada pessoa; não confunda essa reserva com dinheiro destinado a objetivos de longo prazo.</p>
+                    <h3>Faça seu mapa</h3>
+                    <p>Anote objetivo, prazo, valor aproximado, necessidade de resgate e o que faria se o valor oscilasse. Esses dados ajudam a orientar o estudo, sem prometer uma resposta perfeita.</p>
+                </div>
+                <div class="book-page-footer"><span>PRIMEIRO, O PLANEJAMENTO</span><span>06</span></div>
+            </section>
+
+            <section class="book-page">
+                <div class="book-page-body">
+                    <div class="book-page-label">CAPÍTULO 02 · SEU PERFIL</div>
+                    <h2>Objetivos, prazo e tolerância a risco</h2>
+                    <p>Perfil de investidor não é um rótulo permanente. Ele reúne objetivos, conhecimento, situação financeira, horizonte de tempo e capacidade emocional e financeira de lidar com perdas e oscilações.</p>
+                    <p>Um questionário de suitability oferecido por uma instituição pode ajudar a identificar compatibilidade entre produtos e cliente, mas não garante que o produto seja adequado em todas as circunstâncias nem elimina a necessidade de ler as condições.</p>
+                    <ul>
+                        <li><strong>Prazo:</strong> quando você precisará do dinheiro?</li>
+                        <li><strong>Liquidez:</strong> consegue resgatar quando precisar?</li>
+                        <li><strong>Perda possível:</strong> quanto poderia cair sem comprometer planos?</li>
+                        <li><strong>Conhecimento:</strong> entende o funcionamento e os custos?</li>
+                    </ul>
+                    <p>Se uma queda temporária levaria você a vender em desespero ou prejudicaria uma meta essencial, reavalie a exposição ao risco antes de investir.</p>
+                </div>
+                <div class="book-page-footer"><span>CONHEÇA SEUS LIMITES</span><span>07</span></div>
+            </section>
+
+            <section class="book-page">
+                <div class="book-page-body">
+                    <div class="book-page-label">CAPÍTULO 03 · AÇÕES</div>
+                    <h2>O que significa comprar uma ação?</h2>
+                    <p>Uma ação representa uma fração do capital de uma companhia. Ao comprar uma ação, a pessoa se torna acionista e pode participar dos resultados e riscos da empresa conforme os direitos ligados àquela classe de ação.</p>
+                    <p>As ações ordinárias geralmente dão direito a voto em assembleias, conforme regras societárias. Ações preferenciais podem ter preferências econômicas específicas, mas os direitos variam conforme a classe e o estatuto da companhia.</p>
+                    <p>No Brasil, ações negociadas na B3 têm códigos de negociação chamados tickers. Por exemplo, PETR4 e VALE3 são códigos conhecidos associados a ações de empresas brasileiras; códigos, classes e condições podem mudar.</p>
+                    <div class="book-callout">Ser acionista não significa receber lucro garantido. A empresa pode ter resultados negativos, deixar de pagar proventos e ver suas ações perderem valor.</div>
+                </div>
+                <div class="book-page-footer"><span>UMA FRAÇÃO DE UMA EMPRESA</span><span>08</span></div>
+            </section>
+
+            <section class="book-page">
+                <div class="book-page-body">
+                    <div class="book-page-label">CAPÍTULO 03 · GANHOS E PERDAS</div>
+                    <h2>De onde vem o retorno — e o risco</h2>
+                    <p>O resultado de uma ação pode vir de uma valorização no preço e de proventos distribuídos pela companhia, quando houver. O preço, porém, oscila e pode cair; proventos dependem de decisões, resultados e regras aplicáveis, e não são garantidos.</p>
+                    <p>O mercado incorpora expectativas sobre lucros, juros, concorrência, câmbio, política, economia e eventos específicos da empresa. Uma boa empresa não é automaticamente uma boa compra a qualquer preço: o valor pago e as expectativas também importam.</p>
+                    <p>Risco de mercado é a oscilação de preços. Risco de negócio inclui problemas da empresa ou do setor. Risco de liquidez é não conseguir negociar rapidamente a um preço aceitável. Concentração em uma única empresa amplia a exposição a eventos específicos.</p>
+                    <div class="book-callout">Retorno potencial e risco caminham juntos, mas risco maior não garante retorno maior.</div>
+                </div>
+                <div class="book-page-footer"><span>O QUE PODE ACONTECER</span><span>09</span></div>
+            </section>
+
+            <section class="book-page">
+                <div class="book-page-body">
+                    <div class="book-page-label">CAPÍTULO 04 · PESQUISA</div>
+                    <h2>Como estudar uma empresa</h2>
+                    <p>Comece pelo negócio: o que vende, quem são seus clientes, como ganha dinheiro e quais fatores podem afetar sua atividade. Leia relatórios e demonstrações financeiras divulgados pela companhia e informações públicas no site de relações com investidores e nos canais oficiais da CVM e da B3.</p>
+                    <p>Observe receitas, margens, endividamento, fluxo de caixa, concorrência, governança e riscos. Indicadores como lucro por ação, preço/lucro e dívida líquida/EBITDA podem ajudar a formular perguntas, mas isoladamente não dizem se uma ação está barata ou adequada.</p>
+                    <p>Compare empresas do mesmo setor e períodos consistentes. Leia notas explicativas; entenda se resultados são recorrentes ou pontuais. Uma análise é uma hipótese sujeita a erro, não uma previsão certa.</p>
+                    <h3>Questão prática</h3>
+                    <p>Escreva em poucas linhas por que a empresa pode prosperar e o que poderia invalidar essa tese.</p>
+                </div>
+                <div class="book-page-footer"><span>FONTE E MÉTODO IMPORTAM</span><span>10</span></div>
+            </section>
+
+            <section class="book-page">
+                <div class="book-page-body">
+                    <div class="book-page-label">CAPÍTULO 04 · MÉTODOS</div>
+                    <h2>Análise técnica: o que mostra e o que não mostra</h2>
+                    <p>Análise técnica estuda preços, volumes e padrões de negociação em gráficos. Médias móveis, suportes, resistências e indicadores de momentum são ferramentas usadas por alguns participantes para descrever tendências ou planejar operações.</p>
+                    <p>Essas ferramentas não revelam com certeza o futuro. Sinais podem falhar, mudar rapidamente ou gerar interpretações diferentes. O uso de gráficos não substitui compreensão dos custos, da liquidez, do risco e das características do ativo.</p>
+                    <p>Uma hipótese técnica deve ter critérios claros de entrada, saída e tamanho de posição, além de limites para perdas. Testar uma regra em dados passados não prova que funcionará no futuro; resultados podem depender do período escolhido e ignorar custos.</p>
+                    <div class="book-callout">Não compre ou venda apenas porque um gráfico, influenciador ou alerta automático parece convincente. Saiba explicar a estratégia e suas limitações.</div>
+                </div>
+                <div class="book-page-footer"><span>FERRAMENTA, NÃO BOLA DE CRISTAL</span><span>11</span></div>
+            </section>
+
+            <section class="book-page">
+                <div class="book-page-body">
+                    <div class="book-page-label">CAPÍTULO 05 · ESTRATÉGIAS</div>
+                    <h2>Investir com horizonte de longo prazo</h2>
+                    <p>Uma estratégia de longo prazo parte de objetivos que não exigem resgate imediato e de uma tese que possa ser revisada com informações novas. Algumas pessoas estudam empresas e mantêm posições por anos; outras preferem fundos diversificados ou instrumentos diferentes.</p>
+                    <p><strong>Possível benefício:</strong> menos dependência de acertar movimentos diários e mais tempo para acompanhar os negócios. <strong>Limites:</strong> uma empresa pode piorar, uma tese pode falhar e períodos longos também podem incluir quedas expressivas.</p>
+                    <p>Manter um ativo só porque já caiu, sem revisar a razão de tê-lo comprado, é uma armadilha. Reavalie dados, concentração e necessidade de liquidez em intervalos razoáveis e conforme sua estratégia.</p>
+                    <p>Um horizonte longo não transforma automaticamente um investimento arriscado em seguro. O prazo precisa combinar com seu objetivo e sua capacidade de suportar perdas.</p>
+                </div>
+                <div class="book-page-footer"><span>ESTRATÉGIA COM REVISÃO</span><span>12</span></div>
+            </section>
+
+            <section class="book-page">
+                <div class="book-page-body">
+                    <div class="book-page-label">CAPÍTULO 05 · PROVENTOS</div>
+                    <h2>Dividendos e outros proventos</h2>
+                    <p>Empresas podem distribuir parte de seus resultados aos acionistas por diferentes formas, como dividendos e juros sobre capital próprio, conforme a legislação e as decisões societárias. Valores e frequência podem variar; não existe pagamento garantido.</p>
+                    <p>Uma taxa de dividendos alta em uma tela pode refletir um pagamento extraordinário ou uma forte queda no preço. Olhe a origem do pagamento, a capacidade financeira da empresa e os documentos oficiais, não apenas o número recente.</p>
+                    <p>Proventos não devem ser tratados como dinheiro grátis: a distribuição pode alterar os recursos dentro da empresa e a cotação pode variar. Reinvestir os pagamentos pode acelerar a composição da carteira, mas mantém os riscos do ativo e pode não ser adequado para todos.</p>
+                    <div class="book-callout">Compare o retorno total — variação de preço mais proventos, descontados custos e efeitos aplicáveis — e não um único indicador isolado.</div>
+                </div>
+                <div class="book-page-footer"><span>PROVENTOS NÃO SÃO PROMESSA</span><span>13</span></div>
+            </section>
+
+            <section class="book-page">
+                <div class="book-page-body">
+                    <div class="book-page-label">CAPÍTULO 05 · FUNDOS</div>
+                    <h2>Índices e ETFs</h2>
+                    <p>Um índice reúne ativos segundo critérios definidos e serve como referência de desempenho de um segmento do mercado. Um ETF é um fundo negociado em bolsa que busca acompanhar um índice ou uma estratégia, conforme seus documentos.</p>
+                    <p>Um ETF pode oferecer exposição a vários ativos numa única negociação, mas sua diversificação depende do índice: um fundo concentrado em um setor continua exposto a esse setor. Existem taxas, diferença de acompanhamento, riscos de mercado, liquidez e regras próprias.</p>
+                    <p>Leia o regulamento, a lâmina e a composição da carteira. Confira o índice de referência, despesas, política de distribuição de proventos e riscos cambiais ou internacionais, quando existirem.</p>
+                    <p>“Acompanha um índice” não significa que o valor ficará estável nem que o fundo seja adequado ao seu prazo. Compare o produto com seu objetivo antes de investir.</p>
+                </div>
+                <div class="book-page-footer"><span>ENTENDA O QUE HÁ NO FUNDO</span><span>14</span></div>
+            </section>
+
+            <section class="book-page">
+                <div class="book-page-body">
+                    <div class="book-page-label">CAPÍTULO 05 · ROTINA</div>
+                    <h2>Aportes periódicos: vantagens e limites</h2>
+                    <p>Fazer aportes em intervalos regulares é investir quantias planejadas ao longo do tempo, em vez de depender de uma única data de entrada. Pode ajudar a criar hábito e reduzir a pressão de tentar prever o melhor dia de compra.</p>
+                    <p>O método não impede perdas. Se o ativo cair, aportes adicionais também ficam expostos a novas quedas; se subir, compras futuras podem ocorrer a preços mais altos. A disciplina funciona melhor quando existe orçamento e uma estratégia clara.</p>
+                    <p>Evite automatizar investimentos sem conferir o valor disponível, as taxas, o produto escolhido e a compatibilidade com seus objetivos. Um aporte regular não deve levar a atrasos em contas, contratação de dívida ou uso do dinheiro de emergência.</p>
+                    <div class="book-callout">Consistência pode ajudar no processo; não garante retorno nem elimina a necessidade de escolher com cuidado onde investir.</div>
+                </div>
+                <div class="book-page-footer"><span>HÁBITO COM PLANEJAMENTO</span><span>15</span></div>
+            </section>
+
+            <section class="book-page">
+                <div class="book-page-body">
+                    <div class="book-page-label">CAPÍTULO 05 · PROTEÇÃO</div>
+                    <h2>Diversificação sem falsa sensação de segurança</h2>
+                    <p>Diversificar é distribuir investimentos entre emissores, setores, classes de ativos ou regiões para não depender de um único resultado. Ativos que parecem diferentes podem reagir de modo parecido em uma crise, então a quantidade de nomes não basta.</p>
+                    <p>Uma carteira com várias ações de um só setor continua concentrada. Considere correlações, exposição a moedas, liquidez, custos e os riscos específicos de cada instrumento. Diversificação reduz certas concentrações, mas não impede perdas generalizadas.</p>
+                    <p>Rebalancear é ajustar a carteira quando sua composição se afasta dos limites planejados. Isso pode envolver vendas e custos ou impostos; defina critérios com antecedência e evite agir apenas por medo ou euforia.</p>
+                    <p>Seu objetivo não é possuir tudo, e sim compreender as exposições que tem e decidir se fazem sentido dentro do plano.</p>
+                </div>
+                <div class="book-page-footer"><span>REDUZIR CONCENTRAÇÃO</span><span>16</span></div>
+            </section>
+
+            <section class="book-page">
+                <div class="book-page-body">
+                    <div class="book-page-label">CAPÍTULO 06 · CURTO PRAZO</div>
+                    <h2>Day trade, alavancagem e especulação</h2>
+                    <p>Operações de curtíssimo prazo tentam lucrar com variações de preço em períodos pequenos. Exigem conhecimento, disciplina e atenção a custos, liquidez e execução. A competição é intensa e perdas podem ocorrer rapidamente.</p>
+                    <p>Alavancagem permite movimentar uma exposição maior que o dinheiro disponível, conforme as regras do produto. Ela amplia ganhos possíveis e também perdas, podendo gerar obrigações superiores ao valor inicialmente separado, dependendo da operação.</p>
+                    <p>Simulações não replicam completamente pressão emocional, liquidez real ou custos. Não use empréstimos, dinheiro de despesas essenciais ou promessa de renda fácil como justificativa para operar. Cursos e salas de sinais podem ter conflitos de interesse.</p>
+                    <div class="book-callout">Não há método que assegure lucro diário. Se não consegue explicar o pior cenário e a perda máxima possível, não opere o produto.</div>
+                </div>
+                <div class="book-page-footer"><span>RISCO DE PERDAS RÁPIDAS</span><span>17</span></div>
+            </section>
+
+            <section class="book-page">
+                <div class="book-page-body">
+                    <div class="book-page-label">CAPÍTULO 06 · NEGOCIAÇÃO</div>
+                    <h2>Ordens, liquidação e custos</h2>
+                    <p>Uma ordem a mercado busca executar rapidamente aos preços disponíveis, que podem mudar durante a execução. Uma ordem limitada define um preço máximo de compra ou mínimo de venda, mas pode não ser executada. Tipos e regras variam por ativo e plataforma.</p>
+                    <p>Leia a confirmação da ordem antes de enviá-la: ativo, código, quantidade, preço e validade. Depois confira o status e a nota de negociação. A liquidação ocorre conforme o calendário e as regras do mercado para aquele produto.</p>
+                    <p>Considere corretagem, tarifas da bolsa, spread entre compra e venda, custos de fundos, impostos aplicáveis e eventual conversão cambial. Uma taxa pequena pode importar ao longo do tempo; compare custos atuais na tabela oficial da instituição.</p>
+                    <div class="book-callout">Preço exibido não é necessariamente o preço final de execução. Liquidez, horário e tamanho da ordem podem afetar o resultado.</div>
+                </div>
+                <div class="book-page-footer"><span>CONFIRA ANTES DE CONFIRMAR</span><span>18</span></div>
+            </section>
+
+            <section class="book-page">
+                <div class="book-page-body">
+                    <div class="book-page-label">CAPÍTULO 07 · EXEMPLOS NO BRASIL</div>
+                    <h2>Corretoras e plataformas: como pesquisar</h2>
+                    <p>Há instituições e marcas que oferecem serviços de investimento no Brasil, por exemplo XP, BTG Pactual, Inter, Itaú Corretora, Ágora e Genial. Esta lista serve apenas para ilustrar o tipo de prestador a pesquisar; não é ranking, validação atual, recomendação ou garantia de disponibilidade de produtos.</p>
+                    <p>Marcas, empresas responsáveis, serviços, taxas e condições podem mudar. Confirme a pessoa jurídica que abrirá sua conta, sua autorização nos cadastros oficiais, os canais de atendimento, a política de segurança e as tarifas vigentes.</p>
+                    <ul>
+                        <li>Compare custos totais e qualidade do atendimento.</li>
+                        <li>Leia contrato, regras de custódia e política de dados.</li>
+                        <li>Confira se o produto está disponível e entenda quem o emite.</li>
+                        <li>Desconfie de mensagens que pedem senha, código ou transferência urgente.</li>
+                    </ul>
+                </div>
+                <div class="book-page-footer"><span>EXEMPLOS NÃO SÃO ENDOSSO</span><span>19</span></div>
+            </section>
+
+            <section class="book-page">
+                <div class="book-page-body">
+                    <div class="book-page-label">CAPÍTULO 08 · PRIMEIROS PASSOS</div>
+                    <h2>Passo a passo: preparar a conta</h2>
+                    <ol>
+                        <li><strong>Defina o objetivo e o prazo.</strong> Não comece por uma dica ou por um ticker.</li>
+                        <li><strong>Organize o orçamento.</strong> Separe apenas recursos que não comprometam despesas e planos essenciais.</li>
+                        <li><strong>Estude o produto.</strong> Entenda funcionamento, riscos, liquidez, custos e possíveis perdas.</li>
+                        <li><strong>Compare instituições.</strong> Pesquise a entidade legal, autorização, atendimento e tarifas em fontes oficiais.</li>
+                        <li><strong>Abra a conta pelos canais oficiais.</strong> Leia os documentos, conclua a verificação de identidade e responda com honestidade ao questionário de perfil.</li>
+                        <li><strong>Proteja o acesso.</strong> Use senha exclusiva e autenticação em dois fatores; não compartilhe códigos.</li>
+                    </ol>
+                    <p>Não é preciso investir imediatamente depois de abrir uma conta. Estudar, fazer perguntas e usar simuladores sem dinheiro real também são passos válidos.</p>
+                </div>
+                <div class="book-page-footer"><span>PREPARAÇÃO ANTES DA ORDEM</span><span>20</span></div>
+            </section>
+
+            <section class="book-page">
+                <div class="book-page-body">
+                    <div class="book-page-label">CAPÍTULO 08 · DA PESQUISA À ORDEM</div>
+                    <h2>Passo a passo: avaliar e investir</h2>
+                    <ol>
+                        <li><strong>Escolha uma meta</strong> e o prazo em que precisará do dinheiro.</li>
+                        <li><strong>Leia documentos oficiais</strong> do ativo, da empresa ou do fundo; não dependa de boatos.</li>
+                        <li><strong>Escreva sua tese e riscos:</strong> por que considera o produto, o que pode dar errado e em que situação reavaliaria.</li>
+                        <li><strong>Confira custos, liquidez e impostos</strong> aplicáveis; verifique regras atuais em fontes oficiais.</li>
+                        <li><strong>Decida um valor compatível</strong> com sua capacidade de suportar perdas e sem comprometer a reserva.</li>
+                        <li><strong>Confira ativo, quantidade e tipo de ordem</strong> antes de confirmar na plataforma oficial.</li>
+                        <li><strong>Guarde comprovantes</strong> e acompanhe resultados com horizonte coerente, não a cada minuto.</li>
+                    </ol>
+                    <div class="book-callout">A decisão de comprar, manter ou vender deve ser sua e baseada na sua realidade. Este roteiro ensina a pesquisar; não recomenda um ativo específico.</div>
+                </div>
+                <div class="book-page-footer"><span>UM PROCESSO, NÃO UMA PROMESSA</span><span>21</span></div>
+            </section>
+
+            <section class="book-page">
+                <div class="book-page-body">
+                    <div class="book-page-label">CAPÍTULO 09 · EXEMPLO HIPOTÉTICO</div>
+                    <h2>Exemplo de plano, sem indicação de carteira</h2>
+                    <p>Imagine uma pessoa que quer aprender sobre ações. Ela primeiro quita ou organiza dívidas, mantém recursos para necessidades próximas e define que o dinheiro de estudo não será necessário por vários anos. Isso ainda não determina qual ativo comprar.</p>
+                    <p>Ela compara um investimento diversificado com ações individuais, lê documentos, estima custos e pensa em como reagiria a uma queda de 20%. Se essa oscilação inviabilizar o objetivo ou causar uma venda impulsiva, reconsidera prazo e exposição.</p>
+                    <p>Em vez de apostar tudo em uma empresa, pode estudar formas de limitar concentração, inclusive não investir em ações até entender melhor o produto. Se optar por aportar, estabelece limite que caiba no orçamento e revê a tese quando fatos importantes mudam.</p>
+                    <div class="book-callout"><strong>Os números são perguntas, não uma recomendação.</strong> Nenhuma porcentagem ou empresa deste exemplo deve ser copiada como carteira pessoal.</div>
+                </div>
+                <div class="book-page-footer"><span>PLANEJAR ANTES DE APLICAR</span><span>22</span></div>
+            </section>
+
+            <section class="book-page">
+                <div class="book-page-body">
+                    <div class="book-page-label">CAPÍTULO 09 · EMPRESAS PARA ESTUDAR</div>
+                    <h2>Exemplos de companhias listadas</h2>
+                    <p>Empresas abaixo podem servir como exercícios de pesquisa pública. Setores, tickers, estrutura societária e situação de negociação podem mudar. A menção não é recomendação de compra, venda ou avaliação de qualidade.</p>
+                    <table class="example-table">
+                        <thead><tr><th>Exemplo</th><th>Perguntas para estudar</th></tr></thead>
+                        <tbody>
+                            <tr><td>Petrobras (ex.: PETR4)</td><td>Como petróleo, câmbio, investimento e controle societário podem afetar resultados?</td></tr>
+                            <tr><td>Vale (ex.: VALE3)</td><td>Como minério, demanda global, custos e questões ambientais influenciam o negócio?</td></tr>
+                            <tr><td>Itaú Unibanco (ex.: ITUB4)</td><td>Como crédito, inadimplência, juros e concorrência afetam um banco?</td></tr>
+                            <tr><td>WEG (ex.: WEGE3)</td><td>Como exportações, câmbio, inovação e ciclos industriais entram na análise?</td></tr>
+                        </tbody>
+                    </table>
+                    <p>Consulte relatórios recentes, fatos relevantes e demonstrações nos canais oficiais. Um ticker conhecido não significa que o ativo seja adequado ao seu perfil ou esteja barato.</p>
+                </div>
+                <div class="book-page-footer"><span>ESTUDE, NÃO COPIE DICAS</span><span>23</span></div>
+            </section>
+
+            <section class="book-page">
+                <div class="book-page-body">
+                    <div class="book-page-label">CAPÍTULO 10 · COMPORTAMENTO</div>
+                    <h2>Como ganhos e perdas podem acontecer</h2>
+                    <p><strong>Exemplo de ganho:</strong> uma companhia melhora seus resultados e as expectativas do mercado sobem; o preço pode valorizar. Mesmo assim, o cenário pode mudar e o preço pode cair depois. Não é possível inferir retorno futuro só pelo exemplo.</p>
+                    <p><strong>Exemplo de perda:</strong> uma empresa enfrenta dívida maior, concorrência ou uma queda de demanda. Investidores podem reduzir expectativas e vender ações, fazendo a cotação cair; um acionista que venda nesse momento pode realizar prejuízo.</p>
+                    <p>Vieses comuns incluem seguir a multidão, buscar apenas informações que confirmam uma crença, medo de realizar perdas e excesso de confiança depois de uma sequência de acertos.</p>
+                    <p>Um diário de decisões — tese, riscos, prazo e motivo de revisão — ajuda a separar processo de sorte e a identificar decisões tomadas sob emoção.</p>
+                </div>
+                <div class="book-page-footer"><span>RESULTADOS SÃO INCERTOS</span><span>24</span></div>
+            </section>
+
+            <section class="book-page">
+                <div class="book-page-body">
+                    <div class="book-page-label">CAPÍTULO 10 · CUSTOS E TRIBUTOS</div>
+                    <h2>Custos, impostos e registros</h2>
+                    <p>Investimentos podem envolver tarifas da instituição, custos de negociação, spreads, taxas de administração ou performance e tributos. Regras variam conforme produto, operação, residência fiscal e legislação vigente; podem mudar.</p>
+                    <p>Guarde notas de corretagem, informes, comprovantes de operações, custos e eventos societários. Consulte as instruções atuais da Receita Federal e, se necessário, um contador. Não use uma postagem antiga como fonte definitiva para cálculo ou prazo.</p>
+                    <p>Não presuma que a plataforma fará todas as obrigações fiscais por você. Confirme responsabilidades e documentos necessários para sua situação. Corrigir registros ao longo do ano tende a ser mais simples do que reconstruir operações depois.</p>
+                    <div class="book-callout">Este livro não fornece cálculo de imposto nem orientação tributária individual. Verifique a regra vigente em fontes oficiais antes de declarar.</div>
+                </div>
+                <div class="book-page-footer"><span>MANTENHA REGISTROS</span><span>25</span></div>
+            </section>
+
+            <section class="book-page">
+                <div class="book-page-body">
+                    <div class="book-page-label">CAPÍTULO 11 · SEGURANÇA</div>
+                    <h2>Evite golpes e proteja sua conta</h2>
+                    <p>Fraudes podem usar falsas corretoras, perfis clonados, promessas de lucro garantido e pedidos urgentes de transferência. Verifique endereço eletrônico, domínio, telefone e beneficiário por um canal que você encontrou independentemente.</p>
+                    <ul>
+                        <li>Nunca informe senha, código de autenticação ou frase de recuperação por mensagem.</li>
+                        <li>Não instale aplicativos de acesso remoto a pedido de supostos atendentes.</li>
+                        <li>Desconfie de pagamentos para pessoa física ou de retorno fixo excepcional.</li>
+                        <li>Ative alertas, autenticação forte e bloqueio do aparelho.</li>
+                    </ul>
+                    <p>Se suspeitar de fraude, contate imediatamente a instituição pelos canais oficiais, proteja suas contas e registre o ocorrido com as autoridades competentes. Não envie mais dinheiro para “liberar” um resgate.</p>
+                </div>
+                <div class="book-page-footer"><span>SEGURANÇA TAMBÉM É INVESTIR</span><span>26</span></div>
+            </section>
+
+            <section class="book-page">
+                <div class="book-page-body">
+                    <div class="book-page-label">REVISÃO · CHECKLIST</div>
+                    <h2>Antes de tomar uma decisão</h2>
+                    <ul>
+                        <li>Sei explicar o produto e de onde pode vir seu resultado?</li>
+                        <li>Entendo que posso perder dinheiro e sei quais riscos são relevantes?</li>
+                        <li>O prazo e a liquidez combinam com o objetivo?</li>
+                        <li>Conferi custos, impostos aplicáveis e documentos oficiais atualizados?</li>
+                        <li>Verifiquei a instituição e estou usando seu canal oficial?</li>
+                        <li>A decisão cabe no meu orçamento e não depende de dívida?</li>
+                        <li>Tenho critérios para rever minha tese sem reagir apenas ao medo ou à euforia?</li>
+                    </ul>
+                    <div class="book-callout">Se alguma resposta for “não sei”, faça uma pausa e pesquise. Não existe obrigação de investir agora.</div>
+                </div>
+                <div class="book-page-footer"><span>UMA PAUSA TAMBÉM É UMA ESCOLHA</span><span>27</span></div>
+            </section>
+
+            <section class="book-page">
+                <div class="book-page-body">
+                    <div class="book-page-label">REVISÃO · GLOSSÁRIO</div>
+                    <h2>Palavras que você vai encontrar</h2>
+                    <p><strong>Ação:</strong> fração do capital de uma companhia. <strong>Ativo:</strong> instrumento ou bem com valor econômico. <strong>Bolsa:</strong> ambiente organizado de negociação.</p>
+                    <p><strong>Corretora:</strong> instituição que pode intermediar investimentos conforme autorização e regras aplicáveis. <strong>Dividendos:</strong> parcela de lucro distribuída a acionistas, quando deliberada. <strong>ETF:</strong> fundo negociado em bolsa que segue índice ou estratégia.</p>
+                    <p><strong>Liquidez:</strong> facilidade de converter um ativo em dinheiro sem impacto relevante no preço. <strong>Renda fixa:</strong> investimento cuja remuneração segue critérios estabelecidos, ainda sujeito a riscos. <strong>Renda variável:</strong> investimento cujo retorno não é conhecido antecipadamente.</p>
+                    <p><strong>Volatilidade:</strong> intensidade das oscilações de preço. <strong>Diversificação:</strong> distribuição de exposição entre investimentos distintos. <strong>Provento:</strong> valor ou direito distribuído pela companhia, sujeito às regras do evento.</p>
+                </div>
+                <div class="book-page-footer"><span>TERMOS ESSENCIAIS</span><span>28</span></div>
+            </section>
+
+            <section class="book-page">
+                <div class="book-page-body">
+                    <div class="book-page-label">ATIVIDADE · SEU PLANO DE ESTUDO</div>
+                    <h2>Exercício: pesquise sem pressa</h2>
+                    <p>Escolha uma empresa ou um produto apenas para estudar — sem comprar. Encontre a página oficial de relações com investidores ou os documentos do fundo e responda:</p>
+                    <ol>
+                        <li>O que a empresa faz ou como o produto funciona?</li>
+                        <li>Quais são três fatores que podem melhorar o resultado e três que podem prejudicá-lo?</li>
+                        <li>Quais custos, riscos e condições de resgate estão documentados?</li>
+                        <li>Que informação você ainda não conseguiu verificar?</li>
+                        <li>Onde encontrou os dados e quando foram publicados?</li>
+                    </ol>
+                    <p>Compare seu resumo com outra fonte confiável. Se houver conflito, investigue antes de formar uma conclusão. O objetivo do exercício é aprender a pesquisar, não prever o preço.</p>
+                    <div class="book-callout">Decisões melhores começam com boas perguntas e fontes que você consegue conferir.</div>
+                </div>
+                <div class="book-page-footer"><span>APRENDER É UM PROCESSO</span><span>29</span></div>
+            </section>
+
+            <section class="book-page">
+                <div class="book-page-body">
+                    <div class="book-page-label">FONTES E ENCERRAMENTO</div>
+                    <h2>Continue aprendendo em fontes oficiais</h2>
+                    <ul>
+                        <li>Banco Central do Brasil: <a href="https://www.bcb.gov.br" target="_blank" rel="noopener noreferrer">bcb.gov.br</a> — sistema financeiro, instituições e política monetária.</li>
+                        <li>Comissão de Valores Mobiliários: <a href="https://www.gov.br/cvm" target="_blank" rel="noopener noreferrer">gov.br/cvm</a> — educação, participantes, ofertas e documentos do mercado de valores mobiliários.</li>
+                        <li>B3: <a href="https://www.b3.com.br" target="_blank" rel="noopener noreferrer">b3.com.br</a> — educação, produtos, cotações e informações de companhias listadas.</li>
+                        <li>Receita Federal: <a href="https://www.gov.br/receitafederal" target="_blank" rel="noopener noreferrer">gov.br/receitafederal</a> — orientações tributárias oficiais e atualizadas.</li>
+                    </ul>
+                    <p>Consulte sempre a versão atual dos documentos e regras. Nomes de empresas, produtos, tickers, tarifas, legislação e serviços podem mudar após a publicação deste guia.</p>
+                    <div class="book-callout"><strong>Este material é exclusivamente educativo.</strong> Não constitui recomendação, oferta, promessa de rentabilidade ou aconselhamento financeiro, jurídico ou tributário. Investimentos envolvem riscos e podem gerar perdas. Avalie sua situação e procure um profissional habilitado quando necessário.</div>
+                    <h3>Obrigado por estudar com o Impulso.</h3>
+                    <p>Conhecimento não elimina a incerteza, mas ajuda você a fazer escolhas mais informadas.</p>
+                </div>
+                <div class="book-page-footer"><span>IMPULSO · INFORMAÇÃO É O PRIMEIRO INVESTIMENTO</span><span>30</span></div>
+            </section>
+
+            <div class="book-actions">
+                <button class="button button-dark" type="button" onclick="window.print()">Imprimir ou salvar as 30 páginas em PDF <span aria-hidden="true">↗</span></button>
+                <p>Na janela de impressão, escolha papel A4 e “Salvar como PDF”. O arquivo está diagramado em 30 páginas.</p>
+            </div>
+        </article>
+    </main>
+    <footer class="ebook-footer">© 2026 Impulso · Conteúdo educativo, não é recomendação de investimento.</footer>
+    <script src="qrcode-generator.min.js"></script>
+    <script src="pix.js"></script>
+</body>
+</html>
